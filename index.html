@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Ads Launch Playbook — Jansel Relax Spa</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Cairo:wght@300;400;600;700&display=swap');
+
+  :root {
+    --forest: #0d2b1a;
+    --green-deep: #1a3a28;
+    --green-mid: #2a5040;
+    --green-light: #3d7a5c;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f5e9c6;
+    --cream: #faf6ee;
+    --white: #ffffff;
+    --gray: #8a9a8e;
+    --danger: #c0392b;
+    --warning: #e67e22;
+    --success: #27ae60;
+    --info: #2980b9;
+    --text: #1a2a20;
+    --border: rgba(201,168,76,0.25);
+    --shadow: 0 8px 40px rgba(0,0,0,0.18);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+    background: var(--forest);
+    color: var(--cream);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--forest) 0%, var(--green-deep) 50%, #0a2010 100%);
+    border-bottom: 2px solid var(--gold);
+    padding: 40px 24px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .logo-badge {
+    display: inline-block;
+    border: 1.5px solid var(--gold);
+    border-radius: 4px;
+    padding: 6px 20px;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .header h1 {
+    font-size: clamp(22px, 5vw, 38px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .header h1 span { color: var(--gold); }
+  .header .subtitle {
+    color: var(--gray);
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+  .header-badges {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+  }
+  .hbadge {
+    background: rgba(201,168,76,0.12);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: var(--gold-light);
+  }
+
+  /* NAV */
+  .nav-bar {
+    background: var(--green-deep);
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .nav-bar a {
+    display: inline-block;
+    padding: 14px 16px;
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-bar a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* MAIN LAYOUT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+  /* SECTIONS */
+  .section {
+    margin: 32px 0;
+    background: var(--green-deep);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .section-header {
+    background: linear-gradient(90deg, rgba(201,168,76,0.15) 0%, transparent 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 28px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .section-icon {
+    width: 44px; height: 44px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 18px; font-weight: 700;
+    color: var(--white);
+  }
+  .section-header .sec-sub { font-size: 12px; color: var(--gray); }
+  .section-body { padding: 24px 28px; }
+
+  /* SUMMARY CARDS */
+  .summary-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px; margin-bottom: 24px;
+  }
+  .sum-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+  }
+  .sum-card .val {
+    font-size: 28px; font-weight: 900; color: var(--gold);
+    line-height: 1;
+  }
+  .sum-card .lbl { font-size: 11px; color: var(--gray); margin-top: 6px; }
+
+  /* TABLES */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th {
+    background: rgba(201,168,76,0.15);
+    color: var(--gold);
+    padding: 10px 14px;
+    text-align: right;
+    font-weight: 600;
+    font-size: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .data-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    vertical-align: middle;
+  }
+  .data-table tr:hover td { background: rgba(255,255,255,0.03); }
+  .data-table tr:last-child td { border-bottom: none; }
+
+  /* BADGES */
+  .badge {
+    display: inline-block; border-radius: 20px;
+    padding: 2px 10px; font-size: 11px; font-weight: 600;
+  }
+  .badge-low { background: rgba(39,174,96,0.2); color: #6ee09a; border: 1px solid rgba(39,174,96,0.3); }
+  .badge-mid { background: rgba(230,126,34,0.2); color: #f0a06a; border: 1px solid rgba(230,126,34,0.3); }
+  .badge-high { background: rgba(192,57,43,0.2); color: #e8877c; border: 1px solid rgba(192,57,43,0.3); }
+  .badge-safe { background: rgba(39,174,96,0.2); color: #6ee09a; }
+  .badge-danger { background: rgba(192,57,43,0.2); color: #e8877c; }
+  .badge-gold { background: rgba(201,168,76,0.2); color: var(--gold-light); border: 1px solid var(--border); }
+
+  /* COPY BOXES */
+  .copy-box {
+    background: var(--forest);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 10px 0;
+    font-size: 13px;
+    position: relative;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .copy-box:hover { border-color: var(--gold); }
+  .copy-box .copy-btn {
+    position: absolute; top: 10px; left: 10px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: var(--gold);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .copy-box .copy-btn:hover { background: rgba(201,168,76,0.3); }
+  .copy-box .copy-btn.copied { color: var(--success); }
+
+  /* KW TAGS */
+  .kw-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .kw-tag {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: var(--cream);
+  }
+  .kw-tag.exact { border-color: var(--gold); color: var(--gold-light); }
+  .kw-tag.phrase { border-color: rgba(41,128,185,0.5); color: #82c4f5; }
+  .kw-tag.negative { border-color: rgba(192,57,43,0.4); color: #e8877c; }
+
+  /* AD CARDS */
+  .ad-card {
+    background: var(--forest);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 14px 0;
+  }
+  .ad-card .ad-label {
+    font-size: 11px; color: var(--gold); font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .ad-preview {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 13px;
+  }
+  .ad-preview .ad-url { color: #89c989; font-size: 12px; margin-bottom: 6px; }
+  .ad-preview .ad-title { color: #82c4f5; font-size: 15px; font-weight: 700; line-height: 1.4; margin-bottom: 8px; }
+  .ad-preview .ad-desc { color: var(--cream); line-height: 1.6; }
+  .headlines-list, .desc-list {
+    list-style: none;
+    counter-reset: hcount;
+  }
+  .headlines-list li, .desc-list li {
+    counter-increment: hcount;
+    padding: 7px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 13px;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .headlines-list li::before, .desc-list li::before {
+    content: counter(hcount);
+    background: rgba(201,168,76,0.2);
+    color: var(--gold);
+    min-width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .headlines-list li:last-child, .desc-list li:last-child { border-bottom: none; }
+
+  /* STEPS */
+  .step-list { list-style: none; }
+  .step-item {
+    display: flex; gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .step-item:last-child { border-bottom: none; }
+  .step-num {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--forest);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 14px;
+    flex-shrink: 0;
+  }
+  .step-content h4 { color: var(--gold-light); font-size: 14px; margin-bottom: 6px; }
+  .step-content p { font-size: 13px; color: #b8c8be; }
+  .step-content .step-path {
+    background: rgba(255,255,255,0.05);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    color: var(--gold);
+    margin-top: 8px;
+    font-family: monospace;
+  }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-item.done { opacity: 0.5; }
+  .check-item.done .check-text { text-decoration: line-through; }
+  .check-box {
+    width: 22px; height: 22px;
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    margin-top: 2px;
+  }
+  .check-item.done .check-box {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+  .check-item.done .check-box::after { content: '✓'; color: var(--forest); font-weight: 900; font-size: 13px; }
+  .check-text { font-size: 13px; line-height: 1.5; }
+
+  /* SCHEDULE */
+  .schedule-grid { display: grid; gap: 8px; }
+  .day-row {
+    display: grid; grid-template-columns: 80px 1fr 1fr;
+    gap: 10px; align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 13px;
+  }
+  .day-row:last-child { border-bottom: none; }
+  .day-num {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px;
+    text-align: center;
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  /* FUNNEL */
+  .funnel { display: flex; flex-direction: column; gap: 0; }
+  .funnel-level {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .funnel-level:last-child { border-bottom: none; }
+  .funnel-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+  .funnel-label { font-size: 12px; color: var(--gold); font-weight: 700; letter-spacing: 1px; }
+  .funnel-desc { font-size: 13px; color: #b8c8be; margin-top: 4px; }
+
+  /* SCENARIOS */
+  .scenarios { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .scenario {
+    background: var(--forest);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+  .scenario .budget {
+    font-size: 26px; font-weight: 900; color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .scenario .metric { font-size: 12px; color: var(--gray); margin: 4px 0; }
+  .scenario .metric span { color: var(--cream); font-weight: 600; font-size: 14px; }
+
+  /* HOOKS */
+  .hooks-list { list-style: none; counter-reset: hk; }
+  .hooks-list li {
+    counter-increment: hk;
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 14px;
+  }
+  .hooks-list li:last-child { border-bottom: none; }
+  .hooks-list li::before {
+    content: counter(hk);
+    background: rgba(201,168,76,0.15);
+    border: 1px solid var(--border);
+    color: var(--gold);
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; flex-shrink: 0;
+  }
+
+  /* ALERTS */
+  .alert {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 13px;
+    display: flex; gap: 10px; align-items: flex-start;
+    border-right: 4px solid;
+  }
+  .alert-danger { background: rgba(192,57,43,0.1); border-color: var(--danger); }
+  .alert-warning { background: rgba(230,126,34,0.1); border-color: var(--warning); }
+  .alert-success { background: rgba(39,174,96,0.1); border-color: var(--success); }
+  .alert-info { background: rgba(41,128,185,0.1); border-color: var(--info); }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* KPI TABLE */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .kpi-card {
+    background: var(--forest);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .kpi-name { font-size: 11px; color: var(--gray); letter-spacing: 1px; }
+  .kpi-target { font-size: 22px; font-weight: 900; color: var(--gold); margin: 6px 0; }
+  .kpi-note { font-size: 11px; color: var(--gray); }
+
+  /* TABS */
+  .tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 20px; overflow-x: auto; }
+  .tab-btn {
+    padding: 10px 18px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--gray);
+    cursor: pointer;
+    font-size: 13px;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* WHATSAPP MESSAGES */
+  .wa-msg {
+    background: #1a3a28;
+    border: 1px solid rgba(37,211,102,0.3);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .wa-msg::before {
+    content: '💬 واتساب';
+    display: block;
+    font-size: 11px;
+    color: #37d166;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  /* UTM LINKS */
+  .utm-box {
+    background: var(--forest);
+    border: 1px solid rgba(41,128,185,0.3);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family: monospace;
+    font-size: 12px;
+    word-break: break-all;
+    color: #82c4f5;
+    margin: 10px 0;
+  }
+
+  /* GOOGLE SHEETS */
+  .sheets-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .sheets-table th {
+    background: #0f9d58;
+    color: white;
+    padding: 8px 12px;
+    text-align: right;
+    font-weight: 600;
+    font-size: 11px;
+  }
+  .sheets-table td {
+    padding: 8px 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+    color: #b8c8be;
+  }
+  .sheets-table tr:nth-child(even) td { background: rgba(255,255,255,0.03); }
+
+  /* FOOTER */
+  .footer {
+    background: var(--forest);
+    border-top: 1px solid var(--border);
+    padding: 28px 24px;
+    text-align: center;
+    margin-top: 40px;
+  }
+  .footer-logo { color: var(--gold); font-weight: 900; font-size: 20px; }
+  .footer-sub { color: var(--gray); font-size: 12px; margin-top: 6px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .section-body { padding: 16px; }
+    .section-header { padding: 16px; }
+    .day-row { grid-template-columns: 70px 1fr; }
+    .day-row > :nth-child(3) { grid-column: 2; font-size: 11px; }
+    .scenarios { grid-template-columns: 1fr; }
+  }
+
+  /* PRINT */
+  @media print {
+    .nav-bar, .header { display: none; }
+    .section { break-inside: avoid; }
+    body { background: white; color: black; }
+  }
+
+  .divider {
+    border: none; border-top: 1px solid var(--border);
+    margin: 20px 0;
+  }
+  .highlight { color: var(--gold); font-weight: 600; }
+  .green-text { color: #6ee09a; }
+  .red-text { color: #e8877c; }
+
+  /* Search terms guide */
+  .search-guide {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+  .sg-card {
+    background: var(--forest);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .sg-card h5 { color: var(--gold); font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+  .sg-card p { font-size: 12px; color: #b8c8be; }
+  @media (max-width: 600px) {
+    .search-guide { grid-template-columns: 1fr; }
+  }
+
+  /* Test matrix */
+  .test-matrix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .test-card {
+    background: var(--forest);
+    border-radius: 10px;
+    padding: 18px;
+    border-top: 3px solid;
+  }
+  .test-card.pain { border-color: #e8877c; }
+  .test-card.peace { border-color: #6ee09a; }
+  .test-card.luxury { border-color: var(--gold); }
+  .test-card h5 { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+  .test-card p { font-size: 12px; color: #b8c8be; }
+  @media (max-width: 600px) { .test-matrix { grid-template-columns: 1fr; } }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo-badge">JANSEL RELAX SPA</div>
+  <h1>🎯 <span>Google Ads</span> Launch Playbook</h1>
+  <div class="subtitle">دليل الإطلاق الكامل · سبا ومساج رجالي · الرياض · 2026</div>
+  <div class="header-badges">
+    <span class="hbadge">📊 999 كلمة مفتاحية محللة</span>
+    <span class="hbadge">⚡ حملتان متكاملتان</span>
+    <span class="hbadge">📱 ربط واتساب مباشر</span>
+    <span class="hbadge">🎯 Funnel ثلاث مراحل</span>
+    <span class="hbadge">📅 خطة 14 يوم</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-bar">
+  <a href="#summary">الملخص</a>
+  <a href="#keywords">الكلمات</a>
+  <a href="#funnel">الفانل</a>
+  <a href="#campaign1">الحملة 1</a>
+  <a href="#campaign2">الحملة 2</a>
+  <a href="#test">الاختبار</a>
+  <a href="#launch">خطوات الإطلاق</a>
+  <a href="#tracking">التتبع</a>
+  <a href="#negatives">الكلمات السلبية</a>
+  <a href="#schedule">الـ 14 يوم</a>
+  <a href="#kpis">KPIs</a>
+  <a href="#whatsapp">واتساب</a>
+  <a href="#hooks">Hooks</a>
+  <a href="#website">الموقع</a>
+  <a href="#checklist">المراجعة</a>
+  <a href="#rejection">عند الرفض</a>
+</nav>
+
+<div class="container">
+
+<!-- ===== 0. EXECUTIVE SUMMARY ===== -->
+<div class="section" id="summary">
+  <div class="section-header">
+    <div class="section-icon">🎯</div>
+    <div>
+      <h2>ملخص الاستراتيجية</h2>
+      <div class="sec-sub">نظرة عامة على الخطة الكاملة</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="summary-grid">
+      <div class="sum-card"><div class="val">999</div><div class="lbl">كلمة مفتاحية محللة</div></div>
+      <div class="sum-card"><div class="val">2</div><div class="lbl">حملات إعلانية</div></div>
+      <div class="sum-card"><div class="val">50K</div><div class="lbl">أعلى حجم بحث شهري (آلم اسفل الظهر)</div></div>
+      <div class="sum-card"><div class="val">0.07</div><div class="lbl">أدنى CPC بالريال (كلمات منخفضة المنافسة)</div></div>
+      <div class="sum-card"><div class="val">14 يوم</div><div class="lbl">خطة الإطلاق والتحسين</div></div>
+      <div class="sum-card"><div class="val">+966580409400</div><div class="lbl">رقم واتساب الحجز</div></div>
+    </div>
+
+    <div class="alert alert-info">
+      <span class="alert-icon">💡</span>
+      <div><strong>ملاحظة مهمة من تحليل الملف:</strong> الـ 999 كلمة في الملف تتمحور أساساً حول آلام الجسم والعلاج، وهي كلمات المرحلة 2 (الألم والحل). أما كلمات مساج الرياض وحجز سبا فهي كلمات ستضيفها يدوياً في الحملة الأولى بناءً على التوصيات أدناه.</div>
+    </div>
+
+    <div class="alert alert-success">
+      <span class="alert-icon">🏆</span>
+      <div><strong>الفرصة الذهبية:</strong> كلمة "آلم اسفل الظهر" = 50,000 بحث شهري، منافسة منخفضة جداً (Index: 22)، CPC يبدأ من 0.07 ريال. هذه كنز لحملة الألم والحل.</div>
+    </div>
+
+    <h3 style="color:var(--gold); margin: 20px 0 14px; font-size: 15px;">🗺️ الخريطة الاستراتيجية</h3>
+    <div class="funnel" style="background:var(--forest); border-radius:10px; border:1px solid var(--border);">
+      <div class="funnel-level">
+        <div class="funnel-icon">🔍</div>
+        <div>
+          <div class="funnel-label">المرحلة 1 · جذب (TOFU)</div>
+          <div class="funnel-desc">كلمات عامة: استرخاء · تعب · ضغط · ألم الظهر<br>الهدف: الوصول إلى أكبر شريحة بأقل تكلفة</div>
+        </div>
+      </div>
+      <div class="funnel-level">
+        <div class="funnel-icon">💡</div>
+        <div>
+          <div class="funnel-label">المرحلة 2 · نية (MOFU)</div>
+          <div class="funnel-desc">كلمات نصف-تحويلية: علاج ألم الظهر · جلسة استرخاء · مساج للظهر · تخفيف التوتر<br>الهدف: تقديم حل مقنع</div>
+        </div>
+      </div>
+      <div class="funnel-level">
+        <div class="funnel-icon">💰</div>
+        <div>
+          <div class="funnel-label">المرحلة 3 · قرار (BOFU) ← الحملة الأولى</div>
+          <div class="funnel-desc">كلمات تحويل مباشر: حجز مساج الرياض · مساج رجال الرياض · أفضل مساج · رقم سبا<br>الهدف: حجز عبر واتساب فوري</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 1. KEYWORD ANALYSIS ===== -->
+<div class="section" id="keywords">
+  <div class="section-header">
+    <div class="section-icon">📊</div>
+    <div>
+      <h2>تحليل الكلمات المفتاحية</h2>
+      <div class="sec-sub">بناءً على 999 كلمة من Google Keyword Planner</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('kw-top')">الأعلى بحثاً</button>
+      <button class="tab-btn" onclick="switchTab('kw-low')">أرخص وأقل منافسة</button>
+      <button class="tab-btn" onclick="switchTab('kw-buying')">عالية النية الشرائية</button>
+      <button class="tab-btn" onclick="switchTab('kw-info')">معلوماتية</button>
+      <button class="tab-btn" onclick="switchTab('kw-danger')">خطرة / تجنب</button>
+    </div>
+
+    <!-- TOP KEYWORDS -->
+    <div class="tab-panel active" id="kw-top">
+      <table class="data-table">
+        <thead><tr><th>الكلمة</th><th>البحث الشهري</th><th>المنافسة</th><th>CPC (ريال)</th><th>الاستخدام</th></tr></thead>
+        <tbody>
+          <tr><td>آلم اسفل الظهر</td><td class="highlight">50,000</td><td><span class="badge badge-low">منخفض</span></td><td>0.07 – 5.33</td><td>الحملة 2</td></tr>
+          <tr><td>استرخاء</td><td class="highlight">5,000</td><td><span class="badge badge-low">منخفض</span></td><td>—</td><td>الحملة 1 + 2</td></tr>
+          <tr><td>ألم الظهر</td><td class="highlight">5,000</td><td><span class="badge badge-low">منخفض</span></td><td>0.78 – 5.70</td><td>الحملة 2</td></tr>
+          <tr><td>ألم الرقبة</td><td class="highlight">5,000</td><td><span class="badge badge-low">منخفض</span></td><td>0.50 – 2.86</td><td>الحملة 2</td></tr>
+          <tr><td>الم العصعص</td><td class="highlight">5,000</td><td><span class="badge badge-low">منخفض</span></td><td>1.20 – 5.28</td><td>الحملة 2</td></tr>
+          <tr><td>علاج ألم أسفل الظهر فوق المؤخرة</td><td>5,000</td><td><span class="badge badge-high">مرتفع</span></td><td>0.98 – 6.01</td><td>الحملة 2 (حذر)</td></tr>
+          <tr><td>علاج الم الظهر</td><td>500</td><td><span class="badge badge-high">مرتفع</span></td><td>0.84 – 6.34</td><td>الحملة 2 (مكلفة)</td></tr>
+          <tr><td>وجع الظهر</td><td>500</td><td><span class="badge badge-mid">متوسط</span></td><td>1.54 – 5.91</td><td>الحملة 2</td></tr>
+          <tr><td>علاج ألم الظهر الشديد</td><td>500</td><td><span class="badge badge-high">مرتفع</span></td><td>1.08 – 6.99</td><td>الحملة 2 (مكلفة)</td></tr>
+          <tr><td>جلسة استرخاء</td><td>500</td><td><span class="badge badge-mid">متوسط</span></td><td>—</td><td>الحملتان</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- LOW COMPETITION -->
+    <div class="tab-panel" id="kw-low">
+      <div class="alert alert-success">
+        <span class="alert-icon">💎</span>
+        <div>هذه أرخص الكلمات وأقلها منافسة — ابدأ بها لتحصل على نقرات بأقل تكلفة ممكنة</div>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>الكلمة</th><th>البحث الشهري</th><th>Index المنافسة</th><th>CPC من</th><th>التوصية</th></tr></thead>
+        <tbody>
+          <tr><td>آلم اسفل الظهر</td><td>50,000</td><td>22</td><td>0.07 ريال ⭐</td><td>ابدأ بها فوراً</td></tr>
+          <tr><td>استرخاء</td><td>5,000</td><td>11</td><td>—</td><td>TOFU ممتاز</td></tr>
+          <tr><td>ألم الظهر</td><td>5,000</td><td>18</td><td>0.78 ريال</td><td>أساسية</td></tr>
+          <tr><td>ألم الرقبة</td><td>5,000</td><td>24</td><td>0.50 ريال</td><td>أساسية</td></tr>
+          <tr><td>اسباب الم اسفل الظهر</td><td>5,000</td><td>7</td><td>0.04 ريال ⭐⭐</td><td>ارخص من 4 هللات</td></tr>
+          <tr><td>اسباب وجع اسفل الظهر</td><td>500</td><td>9</td><td>0.07 ريال</td><td>ممتازة</td></tr>
+          <tr><td>اسباب الم الظهر</td><td>500</td><td>3</td><td>0.04 ريال ⭐⭐</td><td>ارخص الكلمات</td></tr>
+          <tr><td>اسباب الم الظهر من الاسفل</td><td>500</td><td>5</td><td>0.04 ريال ⭐⭐</td><td>رخيصة جداً</td></tr>
+          <tr><td>ماسبب الم اسفل الظهر</td><td>500</td><td>6</td><td>0.08 ريال</td><td>ممتازة</td></tr>
+          <tr><td>اسباب وجع الظهر</td><td>500</td><td>6</td><td>—</td><td>جيدة</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- HIGH BUYING INTENT -->
+    <div class="tab-panel" id="kw-buying">
+      <div class="alert alert-warning">
+        <span class="alert-icon">🎯</span>
+        <div>هذه الكلمات لم تظهر كثيراً في الملف لأن الملف يركز على الألم لا على الحجز. أضف الكلمات أدناه يدوياً في الحملة الأولى.</div>
+      </div>
+      <h4 style="color:var(--gold-light); font-size:13px; margin: 10px 0;">كلمات الحجز والمساج المباشر (أضفها يدوياً):</h4>
+      <div class="kw-list">
+        <span class="kw-tag exact">[حجز مساج الرياض]</span>
+        <span class="kw-tag exact">[مساج رجال الرياض]</span>
+        <span class="kw-tag exact">[أفضل مساج الرياض]</span>
+        <span class="kw-tag exact">[سبا رجالي الرياض]</span>
+        <span class="kw-tag exact">[رقم مساج الرياض]</span>
+        <span class="kw-tag exact">[مساج منزلي الرياض]</span>
+        <span class="kw-tag phrase">"حجز جلسة مساج"</span>
+        <span class="kw-tag phrase">"مساج سويدي الرياض"</span>
+        <span class="kw-tag phrase">"مساج شياتسو الرياض"</span>
+        <span class="kw-tag phrase">"مساج أحجار ساخنة"</span>
+        <span class="kw-tag phrase">"جلسة استرخاء الرياض"</span>
+      </div>
+
+      <h4 style="color:var(--gold-light); font-size:13px; margin: 16px 0 10px;">كلمات عالية النية من الملف:</h4>
+      <table class="data-table">
+        <thead><tr><th>الكلمة</th><th>البحث</th><th>المنافسة</th><th>CPC</th></tr></thead>
+        <tbody>
+          <tr><td>جلسة استرخاء</td><td>500</td><td><span class="badge badge-mid">متوسط</span></td><td>—</td></tr>
+          <tr><td>جلسات استرخاء</td><td>50</td><td><span class="badge badge-high">مرتفع</span></td><td>—</td></tr>
+          <tr><td>علاج العصعص بالمساج</td><td>50</td><td><span class="badge badge-high">مرتفع 71</span></td><td>—</td></tr>
+          <tr><td>طريقة المساج للاسترخاء</td><td>50</td><td><span class="badge badge-low">منخفض</span></td><td>—</td></tr>
+          <tr><td>الاسترخاء العميق</td><td>500</td><td><span class="badge badge-low">منخفض</span></td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- INFORMATIONAL -->
+    <div class="tab-panel" id="kw-info">
+      <div class="alert alert-info">
+        <span class="alert-icon">📚</span>
+        <div>هذه الكلمات المعلوماتية مناسبة لصفحات الهبوط والمحتوى التعليمي. تعطي نقرات رخيصة لكن تحويل أبطأ.</div>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>الكلمة</th><th>البحث</th><th>CPC</th><th>الاستخدام المقترح</th></tr></thead>
+        <tbody>
+          <tr><td>اسباب الم اسفل الظهر</td><td>5,000</td><td>0.04</td><td>Landing Page: "اسباب الألم وكيف يساعد المساج"</td></tr>
+          <tr><td>اسباب الم الظهر</td><td>500</td><td>0.04</td><td>Landing Page تعليمية</td></tr>
+          <tr><td>اسباب وجع اسفل الظهر</td><td>500</td><td>0.07</td><td>TOFU content</td></tr>
+          <tr><td>ماهي اسباب الم اسفل الظهر</td><td>500</td><td>0.09</td><td>Blog + Ads</td></tr>
+          <tr><td>طرق استرخاء</td><td>50</td><td>—</td><td>Content + TOFU</td></tr>
+          <tr><td>افضل طرق للاسترخاء</td><td>50</td><td>—</td><td>Content + TOFU</td></tr>
+          <tr><td>فوائد الاسترخاء</td><td>50</td><td>—</td><td>Landing Page</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- DANGEROUS -->
+    <div class="tab-panel" id="kw-danger">
+      <div class="alert alert-danger">
+        <span class="alert-icon">⚠️</span>
+        <div><strong>تجنب هذه الكلمات</strong> — قد تسبب رفض الإعلان أو جذب جمهور خاطئ أو مشاكل مع سياسات Google</div>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>الكلمة</th><th>سبب التجنب</th><th>البديل الآمن</th></tr></thead>
+        <tbody>
+          <tr><td>علاج ألم الدوره الشهريه</td><td class="red-text">خاص بالنساء – غير مناسب لسبا رجالي</td><td>أضفها كـ Negative</td></tr>
+          <tr><td>تخفيف ألم الدورة</td><td class="red-text">نساء فقط</td><td>Negative Keyword</td></tr>
+          <tr><td>أسباب آلام القدمين عند النساء</td><td class="red-text">جمهور نساء</td><td>Negative Keyword</td></tr>
+          <tr><td>علاج ديسك الرقبة</td><td class="red-text">ادعاء طبي – خطر الرفض</td><td>"راحة الرقبة المجهدة"</td></tr>
+          <tr><td>علاج الم الظهر الشديد</td><td class="red-text">ادعاء علاجي قوي</td><td>"تخفيف شعور الإجهاد"</td></tr>
+          <tr><td>خشونة الرقبة</td><td class="red-text">تشخيص طبي</td><td>لا تستهدفها</td></tr>
+          <tr><td>مسكن ألم الورك</td><td class="red-text">ادوية – ليس مساج</td><td>Negative Keyword</td></tr>
+          <tr><td>أفضل دواء لعلاج آلام</td><td class="red-text">فئة أدوية</td><td>Negative: دواء، حبوب</td></tr>
+          <tr><td>علاج العصعص باليد</td><td class="red-text">غامضة وقد تُسيء</td><td>تجنب تماماً</td></tr>
+          <tr><td>آلام الدورة</td><td class="red-text">نساء – خاطئة</td><td>Negative: دورة، نساء</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FUNNEL ===== -->
+<div class="section" id="funnel">
+  <div class="section-header">
+    <div class="section-icon">🔽</div>
+    <div>
+      <h2>بناء Funnel التحويل</h2>
+      <div class="sec-sub">ثلاث مراحل لبناء نية الشراء وإتمام الحجز</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="test-matrix">
+      <div class="test-card pain">
+        <h5>🔝 TOFU — جذب</h5>
+        <p style="color:#e8877c; font-size:12px; margin-bottom:8px;">الوعي والاكتشاف</p>
+        <p>كلمات عامة: استرخاء، ألم الظهر، تعب، وجع الرقبة<br><br>الهدف: وصول واسع بتكلفة منخفضة<br><br>النص: "جسمك يستحق الراحة"</p>
+      </div>
+      <div class="test-card peace">
+        <h5>🔄 MOFU — نية</h5>
+        <p style="color:#6ee09a; font-size:12px; margin-bottom:8px;">التفكير والبحث</p>
+        <p>كلمات: علاج ألم الظهر بالمساج، جلسة استرخاء، مساج للإجهاد<br><br>الهدف: تقديم حل واضح<br><br>النص: "جلسة مساج تريح كل الجسم"</p>
+      </div>
+      <div class="test-card luxury">
+        <h5>💰 BOFU — قرار</h5>
+        <p style="color:var(--gold); font-size:12px; margin-bottom:8px;">الحجز الفوري</p>
+        <p>كلمات: حجز مساج الرياض، مساج رجالي الرياض، أفضل سبا<br><br>الهدف: نقرة مباشرة لواتساب<br><br>النص: "احجز الآن عبر واتساب"</p>
+      </div>
+    </div>
+
+    <div class="alert alert-success" style="margin-top:20px;">
+      <span class="alert-icon">💡</span>
+      <div><strong>استراتيجية Growth Marketing:</strong> ابدأ بميزانية 70% على BOFU (الحجز الفوري)، 30% على MOFU. لا تصرف على TOFU حتى تُثبت أن الحملات تحوّل. بعد أسبوعين، قيّم وإذا كانت تكلفة المحادثة مقبولة، أضف TOFU.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CAMPAIGN 1 ===== -->
+<div class="section" id="campaign1">
+  <div class="section-header">
+    <div class="section-icon">📱</div>
+    <div>
+      <h2>الحملة الأولى: حملة الحجز المباشر</h2>
+      <div class="sec-sub">استهداف الجاهزين للحجز عبر واتساب</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <table class="data-table" style="margin-bottom:20px;">
+      <tbody>
+        <tr><td style="width:180px; color:var(--gold);">اسم الحملة</td><td>Jansel Spa — حجز مباشر — الرياض</td></tr>
+        <tr><td style="color:var(--gold);">الهدف في Ads</td><td>المبيعات (لأنها أقرب لهدف التحويل) أو العملاء المحتملون</td></tr>
+        <tr><td style="color:var(--gold);">الشبكة</td><td>✅ شبكة البحث فقط — <strong>أوقف</strong> شبكة الإعلانات</td></tr>
+        <tr><td style="color:var(--gold);">الموقع الجغرافي</td><td>الرياض فقط · نصف قطر 30-40 كم من وسط الرياض</td></tr>
+        <tr><td style="color:var(--gold);">اللغة</td><td>العربية + الإنجليزية (للباحثين بالعربي والإنجليزي)</td></tr>
+        <tr><td style="color:var(--gold);">الميزانية اليومية</td><td>50 – 100 ريال للبداية</td></tr>
+        <tr><td style="color:var(--gold);">استراتيجية المزايدة</td><td>الحد الأقصى للنقرات (Maximize Clicks) في الأسبوع الأول، ثم تحويل إلى Target CPA بعد 30-50 تحويل</td></tr>
+        <tr><td style="color:var(--gold);">رابط الوجهة</td><td>https://wa.me/966580409400?text=مرحبا،%20أريد%20حجز%20جلسة%20مساج</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="color:var(--gold); font-size:15px; margin: 20px 0 14px;">📦 تقسيم Ad Groups</h3>
+
+    <!-- Ad Group 1 -->
+    <div class="ad-card">
+      <div class="ad-label">🎯 Ad Group 1 — الحجز المباشر (BOFU)</div>
+      <div class="kw-list">
+        <span class="kw-tag exact">[حجز مساج الرياض]</span>
+        <span class="kw-tag exact">[مساج رجال الرياض]</span>
+        <span class="kw-tag exact">[أفضل مساج الرياض]</span>
+        <span class="kw-tag exact">[سبا رجالي الرياض]</span>
+        <span class="kw-tag exact">[رقم مساج الرياض]</span>
+        <span class="kw-tag phrase">"حجز جلسة مساج"</span>
+        <span class="kw-tag phrase">"سبا الرياض"</span>
+        <span class="kw-tag phrase">"مساج الرياض"</span>
+      </div>
+    </div>
+
+    <!-- Ad Group 2 -->
+    <div class="ad-card">
+      <div class="ad-label">💆 Ad Group 2 — نوع المساج</div>
+      <div class="kw-list">
+        <span class="kw-tag phrase">"مساج سويدي الرياض"</span>
+        <span class="kw-tag phrase">"مساج شياتسو الرياض"</span>
+        <span class="kw-tag phrase">"مساج أحجار ساخنة"</span>
+        <span class="kw-tag phrase">"مساج استرخاء الرياض"</span>
+        <span class="kw-tag phrase">"مساج مكس"</span>
+        <span class="kw-tag exact">[جلسة مساج الرياض]</span>
+        <span class="kw-tag exact">[مساج كامل الجسم]</span>
+      </div>
+    </div>
+
+    <!-- Ad Group 3 -->
+    <div class="ad-card">
+      <div class="ad-label">🌿 Ad Group 3 — جلسات الاسترخاء</div>
+      <div class="kw-list">
+        <span class="kw-tag phrase">"جلسة استرخاء الرياض"</span>
+        <span class="kw-tag phrase">"مركز استرخاء الرياض"</span>
+        <span class="kw-tag phrase">"سبا رجالي"</span>
+        <span class="kw-tag exact">[جلسة استرخاء]</span>
+        <span class="kw-tag phrase">"راحة بعد يوم طويل"</span>
+      </div>
+    </div>
+
+    <h3 style="color:var(--gold); font-size:15px; margin: 24px 0 14px;">📝 نصوص الإعلانات — RSA (Responsive Search Ads)</h3>
+
+    <div class="ad-card">
+      <div class="ad-label">📢 الإعلان الأول — زاوية الفخامة</div>
+      <div class="ad-preview">
+        <div class="ad-url">jansel-spa.com/massage-riyadh</div>
+        <div class="ad-title">Jansel Spa الرياض | حجز مباشر على واتساب</div>
+        <div class="ad-desc">تجربة مساج رجالي فاخرة في الرياض. مساج سويدي، شياتسو، أحجار ساخنة. احجز جلستك الآن.</div>
+      </div>
+      <hr class="divider">
+      <strong style="color:var(--gold); font-size:12px;">📋 العناوين (Headlines) — أدخل حتى 15:</strong>
+      <ol class="headlines-list">
+        <li>مساج رجالي فاخر | الرياض</li>
+        <li>احجز جلستك على واتساب الآن</li>
+        <li>Jansel Spa — تجربة استرخاء حقيقية</li>
+        <li>مساج سويدي وشياتسو وأحجار ساخنة</li>
+        <li>جلسة تريح جسمك بالكامل</li>
+        <li>سبا رجالي داخل الرياض</li>
+        <li>حجز فوري عبر واتساب</li>
+        <li>مساج بأيدي متخصصين</li>
+        <li>استرخاء حقيقي بعد يوم طويل</li>
+        <li>أسعار تناسب الجميع</li>
+        <li>مواعيد مرنة على مدار الأسبوع</li>
+        <li>تواصل معنا: 0580409400</li>
+        <li>خدمة سبا رجالية متميزة</li>
+        <li>جلسات فردية وخاصة</li>
+        <li>تخلص من التعب والضغط</li>
+      </ol>
+      <strong style="color:var(--gold); font-size:12px; margin-top:12px; display:block;">📝 الأوصاف (Descriptions):</strong>
+      <ol class="desc-list">
+        <li>Jansel Relax Spa يقدم لك جلسات مساج رجالي احترافية داخل الرياض. مساج سويدي، شياتسو، أحجار ساخنة وجلسات استرخاء مكيفة لجسمك. احجز الآن عبر واتساب بسهولة.</li>
+        <li>تعب من ضغط العمل أو ألم الجسم؟ جلساتنا تساعدك على الاسترخاء وإعادة نشاطك. تواصل معنا على واتساب وحدد موعدك في نفس اليوم.</li>
+        <li>سبا رجالي احترافي في قلب الرياض. مساج متخصص لكل الجسم، بيئة هادئة ومريحة. أسعار واضحة وحجز سريع عبر واتساب.</li>
+        <li>اعطِ جسمك استراحة يستحقها. جلسات مساج مصممة للرجل العصري تساعد على تخفيف إجهاد العضلات والاسترخاء التام. احجز اليوم.</li>
+      </ol>
+    </div>
+
+    <h3 style="color:var(--gold); font-size:15px; margin: 24px 0 14px;">🔌 إضافات الإعلان (Assets)</h3>
+    <table class="data-table">
+      <thead><tr><th>نوع الإضافة</th><th>المحتوى</th><th>أين تضيفها</th></tr></thead>
+      <tbody>
+        <tr><td>📞 إضافة الاتصال</td><td>0580409400</td><td>أصول الإعلان → اتصال</td></tr>
+        <tr><td>🔗 روابط أقسام الموقع</td><td>أنواع الجلسات · احجز الآن · من نحن · الأسعار</td><td>أصول الإعلان → روابط</td></tr>
+        <tr><td>📌 مقتطفات منظمة</td><td>أنواع الخدمات: مساج سويدي، شياتسو، أحجار ساخنة، استرخاء كامل</td><td>أصول الإعلان → مقتطفات</td></tr>
+        <tr><td>📍 إضافة الموقع</td><td>اربط حساب Google My Business</td><td>أصول الإعلان → موقع</td></tr>
+        <tr><td>💬 رسالة واتساب</td><td>رابط wa.me كـ URL هبوط</td><td>URL الإعلان الأخير</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== CAMPAIGN 2 ===== -->
+<div class="section" id="campaign2">
+  <div class="section-header">
+    <div class="section-icon">💊</div>
+    <div>
+      <h2>الحملة الثانية: حملة الألم والحل</h2>
+      <div class="sec-sub">استهداف الباحثين عن حل لآلام الجسم</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <table class="data-table" style="margin-bottom:20px;">
+      <tbody>
+        <tr><td style="width:180px; color:var(--gold);">اسم الحملة</td><td>Jansel Spa — ألم وإجهاد — الرياض</td></tr>
+        <tr><td style="color:var(--gold);">الهدف</td><td>العملاء المحتملون (Lead Generation)</td></tr>
+        <tr><td style="color:var(--gold);">الشبكة</td><td>✅ شبكة البحث فقط</td></tr>
+        <tr><td style="color:var(--gold);">الموقع</td><td>الرياض فقط · 30-40 كم</td></tr>
+        <tr><td style="color:var(--gold);">الميزانية اليومية</td><td>30 – 70 ريال</td></tr>
+        <tr><td style="color:var(--gold);">المزايدة</td><td>الحد الأقصى للنقرات في البداية</td></tr>
+      </tbody>
+    </table>
+
+    <div class="alert alert-danger">
+      <span class="alert-icon">🚫</span>
+      <div><strong>قواعد الصياغة الآمنة:</strong> لا تقل "يعالج" — قل "يساعد على الاسترخاء" · لا "يشفي" — قل "يخفف شعور التعب" · لا "نتائج مضمونة" — قل "تجربة مريحة" · لا "علاج طبي" — قل "جلسة متخصصة"</div>
+    </div>
+
+    <!-- Ad Groups Campaign 2 -->
+    <div class="ad-card">
+      <div class="ad-label">🔥 Ad Group A — آلام الظهر (الكنز الذهبي 50,000 بحث)</div>
+      <div class="kw-list">
+        <span class="kw-tag phrase">"آلم اسفل الظهر"</span>
+        <span class="kw-tag phrase">"ألم الظهر"</span>
+        <span class="kw-tag phrase">"وجع الظهر"</span>
+        <span class="kw-tag phrase">"وجع الظهر من اسفل"</span>
+        <span class="kw-tag exact">[ألم أسفل الظهر]</span>
+        <span class="kw-tag exact">[وجع أسفل الظهر]</span>
+        <span class="kw-tag phrase">"اسباب الم الظهر"</span>
+      </div>
+      <div class="ad-preview" style="margin-top:14px;">
+        <div class="ad-url">jansel-spa.com/back-massage</div>
+        <div class="ad-title">ظهرك مجهد؟ | جلسة مساج متخصصة في الرياض</div>
+        <div class="ad-desc">جلسات مساج رجالي تساعد على تخفيف شعور الإجهاد في الظهر والعضلات. تجربة راحة حقيقية. احجز على واتساب.</div>
+      </div>
+    </div>
+
+    <div class="ad-card">
+      <div class="ad-label">🔴 Ad Group B — آلام الرقبة والكتف</div>
+      <div class="kw-list">
+        <span class="kw-tag phrase">"ألم الرقبة"</span>
+        <span class="kw-tag phrase">"ألم الكتف"</span>
+        <span class="kw-tag phrase">"الام الرقبة والكتف"</span>
+        <span class="kw-tag phrase">"وجع الرقبة"</span>
+        <span class="kw-tag phrase">"ألم الكتف الأيمن والرقبة"</span>
+        <span class="kw-tag exact">[ألم الرقبة]</span>
+        <span class="kw-tag exact">[خشونة الرقبة]</span>
+      </div>
+      <div class="ad-preview" style="margin-top:14px;">
+        <div class="ad-url">jansel-spa.com/neck-shoulder</div>
+        <div class="ad-title">رقبتك وكتفك تؤلمك؟ | Jansel Spa الرياض</div>
+        <div class="ad-desc">جلسات مساج متخصصة تساعد على الاسترخاء وتخفيف توتر عضلات الرقبة والكتف. احجز جلستك على واتساب اليوم.</div>
+      </div>
+    </div>
+
+    <div class="ad-card">
+      <div class="ad-label">😫 Ad Group C — الإجهاد العام والتعب</div>
+      <div class="kw-list">
+        <span class="kw-tag phrase">"استرخاء"</span>
+        <span class="kw-tag phrase">"الاسترخاء العميق"</span>
+        <span class="kw-tag phrase">"جلسة استرخاء"</span>
+        <span class="kw-tag phrase">"استرخاء العضلات"</span>
+        <span class="kw-tag exact">[استرخاء]</span>
+        <span class="kw-tag phrase">"تعب الجسم"</span>
+      </div>
+      <div class="ad-preview" style="margin-top:14px;">
+        <div class="ad-url">jansel-spa.com/relax</div>
+        <div class="ad-title">جسمك يستحق راحة حقيقية | Jansel Spa</div>
+        <div class="ad-desc">بعد أسبوع طويل من العمل، جلسة استرخاء متكاملة تعيد نشاطك وتريح عضلاتك. سبا رجالي في الرياض. احجز الآن.</div>
+      </div>
+    </div>
+
+    <div class="ad-card">
+      <div class="ad-label">🦴 Ad Group D — العصعص والمفاصل</div>
+      <div class="kw-list">
+        <span class="kw-tag phrase">"الم العصعص"</span>
+        <span class="kw-tag phrase">"ألم العصعص عند الجلوس"</span>
+        <span class="kw-tag phrase">"علاج العصعص بالمساج"</span>
+        <span class="kw-tag exact">[الم العصعص]</span>
+      </div>
+      <div class="ad-preview" style="margin-top:14px;">
+        <div class="ad-url">jansel-spa.com/massage</div>
+        <div class="ad-title">جلوسك الطويل يؤلم جسمك؟ | مساج متخصص</div>
+        <div class="ad-desc">جلسة مساج في Jansel Spa تساعد على الاسترخاء وتخفيف شعور الثقل في الظهر والعصعص بعد ساعات الجلوس.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== AD TEST MATRIX ===== -->
+<div class="section" id="test">
+  <div class="section-header">
+    <div class="section-icon">🧪</div>
+    <div>
+      <h2>خطة اختبار الإعلانات — 3 زوايا × 3 نسخ</h2>
+      <div class="sec-sub">اختبر، قارن، وسع الفائز</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="test-matrix">
+      <div class="test-card pain">
+        <h5>😰 زاوية الألم</h5>
+        <p style="font-size:12px;">
+          <span class="red-text">Hook:</span> "ظهرك يؤلمك؟"<br><br>
+          <strong>H1:</strong> ظهرك مجهد؟ | مساج متخصص<br>
+          <strong>H2:</strong> ألم الظهر يمنعك؟ | الحل هنا<br>
+          <strong>H3:</strong> رقبتك وكتفك تعبانة؟<br><br>
+          <strong>D1:</strong> جلسة مساج تساعد على تخفيف شعور الإجهاد في عضلاتك. احجز على واتساب.<br><br>
+          <span class="red-text">وقفه إذا:</span> CTR أقل من 2%
+        </p>
+      </div>
+      <div class="test-card peace">
+        <h5>🌿 زاوية الراحة</h5>
+        <p style="font-size:12px;">
+          <span class="green-text">Hook:</span> "جسمك يستحق راحة"<br><br>
+          <strong>H1:</strong> جلسة استرخاء حقيقية | الرياض<br>
+          <strong>H2:</strong> راحة بعد يوم طويل | Jansel<br>
+          <strong>H3:</strong> استرخاء كامل للجسم<br><br>
+          <strong>D1:</strong> Jansel Spa — مكانك للاسترخاء الحقيقي في الرياض. مساج متخصص يعيد نشاطك. احجز الآن.<br><br>
+          <span class="green-text">وسّعه إذا:</span> CTR فوق 4%
+        </p>
+      </div>
+      <div class="test-card luxury">
+        <h5>💎 زاوية الفخامة</h5>
+        <p style="font-size:12px;">
+          <span style="color:var(--gold);">Hook:</span> "تجربة مميزة"<br><br>
+          <strong>H1:</strong> Jansel Spa | تجربة VIP الرياض<br>
+          <strong>H2:</strong> سبا رجالي فاخر | بالرياض<br>
+          <strong>H3:</strong> مساج بأيدي متخصصين<br><br>
+          <strong>D1:</strong> تجربة سبا رجالية راقية في الرياض. جلسات مصممة للراحة والاسترخاء التام. حجز خاص عبر واتساب.<br><br>
+          <span style="color:var(--gold);">وسّعه إذا:</span> Conversion Rate أعلى
+        </p>
+      </div>
+    </div>
+
+    <div class="alert alert-info" style="margin-top:20px;">
+      <span class="alert-icon">📊</span>
+      <div>
+        <strong>قرار القطع:</strong> بعد 7 أيام وحصول كل إعلان على 50+ ظهور — أوقف أي إعلان CTR أقل من 2% · وسّع الإعلان الذي يحقق أعلى CTR + تحويل واتساب.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LAUNCH STEPS ===== -->
+<div class="section" id="launch">
+  <div class="section-header">
+    <div class="section-icon">🚀</div>
+    <div>
+      <h2>دليل الإطلاق خطوة بخطوة داخل Google Ads</h2>
+      <div class="sec-sub">اتبع هذا الدليل خطوة بخطوة بالضبط</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <h3 style="color:var(--gold); font-size:14px; margin-bottom: 16px;">📍 إنشاء الحملة الأولى (الحجز المباشر)</h3>
+    <ul class="step-list">
+      <li class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>الدخول وإنشاء حملة جديدة</h4>
+          <p>اذهب إلى Google Ads → اضغط على <strong>"الحملات"</strong> من القائمة اليسرى → اضغط <strong>زر الإضافة (+)</strong> → اختر <strong>"حملة جديدة"</strong></p>
+          <div class="step-path">الحملات ← + ← حملة جديدة</div>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>اختيار الهدف</h4>
+          <p>اختر <strong>"المبيعات"</strong> كهدف الحملة، ثم اختر نوع الحملة: <strong>"شبكة البحث"</strong></p>
+          <div class="step-path">الهدف: المبيعات ← نوع الحملة: شبكة البحث</div>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>إدخال URL الهبوط</h4>
+          <p>في خانة "URL النهائي" أدخل رابط واتساب:</p>
+          <div class="utm-box">https://wa.me/966580409400?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%AC%D9%84%D8%B3%D8%A9%20%D9%85%D8%B3%D8%A7%D8%AC</div>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>إعدادات الشبكة</h4>
+          <p>في قسم <strong>"الشبكات"</strong>: أوقف ✗ شبكة البحث من Google (Partners) وأوقف ✗ شبكة الإعلانات.</p>
+          <div class="step-path">الإعدادات ← الشبكات ← شبكة البحث فقط ✅</div>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h4>إعداد الموقع الجغرافي</h4>
+          <p>في <strong>"الموقع الجغرافي"</strong>: ابحث عن "الرياض" → اختر المدينة → حدد نصف قطر 30 كم. ضبط الاستهداف على: <strong>"أشخاص في موقعي المستهدف"</strong> فقط</p>
+          <div class="step-path">الإعدادات ← الموقع الجغرافي ← الرياض ← 30 كم</div>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">6</div>
+        <div class="step-content">
+          <h4>اللغة والميزانية</h4>
+          <p>اللغة: اختر <strong>العربية + الإنجليزية</strong>. الميزانية اليومية: أدخل <strong>50-100 ريال</strong>. استراتيجية عروض الأسعار: <strong>الحد الأقصى للنقرات</strong></p>
+          <div class="step-path">اللغة: عربي + إنجليزي ← الميزانية: 50-100 ريال</div>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">7</div>
+        <div class="step-content">
+          <h4>إنشاء مجموعة إعلانية (Ad Group)</h4>
+          <p>اكتب اسم المجموعة: "حجز مباشر" → في خانة <strong>"الكلمات الرئيسية"</strong>: ضع كل كلمة في سطر جديد. استخدم [] للـ Exact و "" للـ Phrase</p>
+          <div class="step-path">الكلمات الرئيسية ← أدخل كلمة بكل سطر</div>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">8</div>
+        <div class="step-content">
+          <h4>إنشاء الإعلان (RSA)</h4>
+          <p>في <strong>"الإعلانات"</strong>: اختر إعلان البحث المتجاوب. أدخل URL النهائي → أدخل 15 عنوان (Headline) → أدخل 4 أوصاف (Description)</p>
+          <div class="step-path">الإعلانات ← إعلان بحث متجاوب ← Headlines + Descriptions</div>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">9</div>
+        <div class="step-content">
+          <h4>إضافة رقم الهاتف</h4>
+          <p>في <strong>"مواد العرض"</strong> (الأصول): اضغط <strong>إضافة أصل</strong> → اختر <strong>اتصال</strong> → أدخل الرقم: <strong>0580409400</strong></p>
+          <div class="step-path">مواد العرض ← + أصل ← اتصال ← 0580409400</div>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">10</div>
+        <div class="step-content">
+          <h4>إضافة روابط أقسام الموقع</h4>
+          <p>في <strong>"مواد العرض"</strong>: إضافة أصل → روابط أقسام الموقع (Sitelinks). أضف 4 روابط: احجز الآن / أنواع الجلسات / من نحن / تواصل معنا</p>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">11</div>
+        <div class="step-content">
+          <h4>إضافة الكلمات الرئيسية السلبية</h4>
+          <p>من القائمة اليسرى: <strong>"الكلمات الرئيسية"</strong> → <strong>"الكلمات الرئيسية السلبية"</strong> → أضف الكلمات من قائمة Negatives</p>
+          <div class="step-path">الكلمات الرئيسية ← الكلمات السلبية ← + إضافة</div>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">12</div>
+        <div class="step-content">
+          <h4>مراجعة ونشر الإعلان</h4>
+          <p>اضغط <strong>"مراجعة الحملة"</strong> → تأكد أن لا إشعارات باللون الأحمر → اضغط <strong>"نشر"</strong>. سيبدأ الإعلان بعد 1-2 ساعة للمراجعة</p>
+          <div class="step-path">مراجعة ← نشر ← انتظر 1-24 ساعة</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== TRACKING ===== -->
+<div class="section" id="tracking">
+  <div class="section-header">
+    <div class="section-icon">📡</div>
+    <div>
+      <h2>إعداد التتبع وروابط واتساب</h2>
+      <div class="sec-sub">قياس كل نقرة وتحويل</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <h3 style="color:var(--gold); font-size:14px; margin-bottom:12px;">🔗 روابط واتساب جاهزة بـ UTM</h3>
+
+    <p style="font-size:13px; margin-bottom:10px; color:#b8c8be;">رابط الحملة الأولى (حجز مباشر):</p>
+    <div class="copy-box">
+      <button class="copy-btn" onclick="copyText(this, 'wa-link-1')">نسخ</button>
+      <span id="wa-link-1">https://wa.me/966580409400?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%AC%D9%84%D8%B3%D8%A9%20%D9%85%D8%B3%D8%A7%D8%AC%20%F0%9F%8C%BF%20(Google%20Ads%20-%20Booking)</span>
+    </div>
+
+    <p style="font-size:13px; margin-top:16px; margin-bottom:10px; color:#b8c8be;">رابط الحملة الثانية (ألم وحل):</p>
+    <div class="copy-box">
+      <button class="copy-btn" onclick="copyText(this, 'wa-link-2')">نسخ</button>
+      <span id="wa-link-2">https://wa.me/966580409400?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%AC%20%D9%84%D8%AA%D8%AE%D9%81%D9%8A%D9%81%20%D8%A2%D9%84%D8%A7%D9%85%20%D8%A7%D9%84%D8%AC%D8%B3%D9%85%20%F0%9F%8C%BF%20(Google%20Ads%20-%20Pain)</span>
+    </div>
+
+    <h3 style="color:var(--gold); font-size:14px; margin: 24px 0 12px;">📊 كيف تتبع النقرات على واتساب</h3>
+    <ul class="step-list">
+      <li class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Google Tag Manager</h4>
+          <p>في GTM: أنشئ Tag من نوع GA4 Event · الحدث: "whatsapp_click" · المُشغّل: Click URL يحتوي على "wa.me"</p>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Google Analytics 4</h4>
+          <p>بعد إعداد GTM، ستظهر نقرات واتساب في: GA4 → Reports → Engagement → Events → "whatsapp_click"</p>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>التتبع اليدوي (أبسط حل)</h4>
+          <p>كل يوم: افتح واتساب Business، عدّ المحادثات الجديدة، دوّن الرقم في Google Sheets مع الميزانية اليومية</p>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>تمييز المحادثات بين الحملتين</h4>
+          <p>الحملة الأولى: رسالة افتتاحية تبدأ بـ "(Google Ads - Booking)" · الحملة الثانية: "(Google Ads - Pain)"</p>
+        </div>
+      </li>
+    </ul>
+
+    <table class="sheets-table" style="margin-top:20px;">
+      <thead>
+        <tr>
+          <th>اليوم</th>
+          <th>الميزانية (ريال)</th>
+          <th>النقرات</th>
+          <th>محادثات C1</th>
+          <th>محادثات C2</th>
+          <th>إجمالي المحادثات</th>
+          <th>تكلفة المحادثة</th>
+          <th>ملاحظات</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>اليوم 1</td><td>100</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>إطلاق</td></tr>
+        <tr><td>اليوم 2</td><td>100</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>مراقبة</td></tr>
+        <tr><td>اليوم 3</td><td>100</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>تحليل</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== NEGATIVE KEYWORDS ===== -->
+<div class="section" id="negatives">
+  <div class="section-header">
+    <div class="section-icon">🚫</div>
+    <div>
+      <h2>الكلمات الرئيسية السلبية</h2>
+      <div class="sec-sub">أوقف الإنفاق الضائع — أضفها قبل الإطلاق</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="alert alert-danger">
+      <span class="alert-icon">⚠️</span>
+      <div>هذه الكلمات ستجلب نقرات بلا قيمة. أضفها كـ Negative Keywords قبل أن تبدأ الحملة.</div>
+    </div>
+
+    <h4 style="color:var(--gold-light); font-size:13px; margin: 16px 0 10px;">كلمات خاصة بالنساء (غير مستهدف):</h4>
+    <div class="kw-list">
+      <span class="kw-tag negative">دورة</span>
+      <span class="kw-tag negative">نساء</span>
+      <span class="kw-tag negative">حمل</span>
+      <span class="kw-tag negative">حامل</span>
+      <span class="kw-tag negative">ولادة</span>
+      <span class="kw-tag negative">الدورة الشهرية</span>
+      <span class="kw-tag negative">نسائي</span>
+      <span class="kw-tag negative">ladies</span>
+      <span class="kw-tag negative">women</span>
+    </div>
+
+    <h4 style="color:var(--gold-light); font-size:13px; margin: 16px 0 10px;">كلمات أدوية وصيدلية:</h4>
+    <div class="kw-list">
+      <span class="kw-tag negative">دواء</span>
+      <span class="kw-tag negative">حبوب</span>
+      <span class="kw-tag negative">مسكن</span>
+      <span class="kw-tag negative">مرهم</span>
+      <span class="kw-tag negative">كريم</span>
+      <span class="kw-tag negative">أقراص</span>
+      <span class="kw-tag negative">صيدلية</span>
+      <span class="kw-tag negative">pills</span>
+      <span class="kw-tag negative">medication</span>
+      <span class="kw-tag negative">حقن</span>
+    </div>
+
+    <h4 style="color:var(--gold-light); font-size:13px; margin: 16px 0 10px;">كلمات جراحية وطبية:</h4>
+    <div class="kw-list">
+      <span class="kw-tag negative">عملية</span>
+      <span class="kw-tag negative">جراحة</span>
+      <span class="kw-tag negative">طبيب</span>
+      <span class="kw-tag negative">دكتور</span>
+      <span class="kw-tag negative">مستشفى</span>
+      <span class="kw-tag negative">عيادة</span>
+      <span class="kw-tag negative">doctor</span>
+      <span class="kw-tag negative">hospital</span>
+      <span class="kw-tag negative">surgery</span>
+      <span class="kw-tag negative">ديسك</span>
+    </div>
+
+    <h4 style="color:var(--gold-light); font-size:13px; margin: 16px 0 10px;">كلمات غير مناسبة للنشاط:</h4>
+    <div class="kw-list">
+      <span class="kw-tag negative">مجاني</span>
+      <span class="kw-tag negative">free</span>
+      <span class="kw-tag negative">وظائف</span>
+      <span class="kw-tag negative">jobs</span>
+      <span class="kw-tag negative">رياضة</span>
+      <span class="kw-tag negative">تمرين</span>
+      <span class="kw-tag negative">gym</span>
+      <span class="kw-tag negative">ديكور</span>
+      <span class="kw-tag negative">مباشر</span>
+    </div>
+
+    <h4 style="color:var(--gold-light); font-size:13px; margin: 16px 0 10px;">كلمات الدورة والجيناكولوجي:</h4>
+    <div class="kw-list">
+      <span class="kw-tag negative">الدورة</span>
+      <span class="kw-tag negative">تخفيف الدورة</span>
+      <span class="kw-tag negative">ألم الدورة</span>
+      <span class="kw-tag negative">الطمث</span>
+    </div>
+
+    <div class="copy-box" style="margin-top:16px;">
+      <button class="copy-btn" onclick="copyText(this, 'neg-list')">نسخ القائمة</button>
+      <span id="neg-list">دورة، نساء، حمل، حامل، ولادة، دواء، حبوب، مسكن، مرهم، كريم، أقراص، صيدلية، عملية، جراحة، طبيب، دكتور، مستشفى، عيادة، ديسك، مجاني، free, jobs, وظائف، رياضة، تمرين، gym, الدورة الشهرية، ladies, women</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 14-DAY SCHEDULE ===== -->
+<div class="section" id="schedule">
+  <div class="section-header">
+    <div class="section-icon">📅</div>
+    <div>
+      <h2>خطة التشغيل والتحسين — 14 يوم</h2>
+      <div class="sec-sub">ماذا تفعل كل يوم بالضبط</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="schedule-grid">
+      <div class="day-row">
+        <div class="day-num">يوم 1</div>
+        <div style="color:var(--gold-light); font-size:13px;">🚀 <strong>إطلاق</strong></div>
+        <div style="font-size:12px; color:#b8c8be;">أطلق الحملتين بالميزانية المحددة. لا تلمس أي إعداد. راقب Google Ads كل ساعتين.</div>
+      </div>
+      <div class="day-row">
+        <div class="day-num">يوم 2</div>
+        <div style="color:var(--gold-light); font-size:13px;">👁️ <strong>مراقبة</strong></div>
+        <div style="font-size:12px; color:#b8c8be;">تحقق من: هل الإعلانات تعمل؟ ما CTR؟ هل يوجد رفض؟ لا تغير أي إعداد.</div>
+      </div>
+      <div class="day-row">
+        <div class="day-num">يوم 3</div>
+        <div style="color:var(--gold-light); font-size:13px;">🔍 <strong>تحليل Search Terms</strong></div>
+        <div style="font-size:12px; color:#b8c8be;">افتح التقارير → عبارات البحث. أضف أي كلمة غير مناسبة كـ Negative فوراً.</div>
+      </div>
+      <div class="day-row">
+        <div class="day-num">يوم 4</div>
+        <div style="color:var(--gold-light); font-size:13px;">📞 <strong>مراجعة المحادثات</strong></div>
+        <div style="font-size:12px; color:#b8c8be;">عدّ محادثات واتساب. احسب تكلفة المحادثة = الإنفاق ÷ عدد المحادثات.</div>
+      </div>
+      <div class="day-row">
+        <div class="day-num">يوم 5</div>
+        <div style="color:var(--gold-light); font-size:13px;">⚖️ <strong>مقارنة الإعلانات</strong></div>
+        <div style="font-size:12px; color:#b8c8be;">قارن CTR للزوايا الثلاث. الأفضل أداءً = أعطِه نسبة عرض أعلى (Pinned Headlines).</div>
+      </div>
+      <div class="day-row">
+        <div class="day-num">يوم 6</div>
+        <div style="color:var(--gold-light); font-size:13px;">💰 <strong>مراجعة الميزانية</strong></div>
+        <div style="font-size:12px; color:#b8c8be;">إذا كانت تكلفة المحادثة ≤ 20 ريال → زد الميزانية 20%. أكثر من 40 ريال → راجع الكلمات.</div>
+      </div>
+      <div class="day-row">
+        <div class="day-num">يوم 7</div>
+        <div style="color:var(--gold-light); font-size:13px;">🗑️ <strong>تنظيف الكلمات الضعيفة</strong></div>
+        <div style="font-size:12px; color:#b8c8be;">أوقف أي كلمة CTR أقل من 0.5% مع 100+ ظهور. أضف Negatives جديدة من Search Terms.</div>
+      </div>
+      <div class="day-row">
+        <div class="day-num">يوم 8</div>
+        <div style="color:var(--gold-light); font-size:13px;">✍️ <strong>اختبار نسخة إعلان جديدة</strong></div>
+        <div style="font-size:12px; color:#b8c8be;">جرّب زاوية لم تجربها بعد. إذا اشتغلت الفخامة، جرب الألم والعكس.</div>
+      </div>
+      <div class="day-row">
+        <div class="day-num">يوم 9</div>
+        <div style="color:var(--gold-light); font-size:13px;">📊 <strong>تحليل عميق</strong></div>
+        <div style="font-size:12px; color:#b8c8be;">مراجعة Quality Score لكل كلمة. أي كلمة QS 3 فأقل = راجعها أو أوقفها.</div>
+      </div>
+      <div class="day-row">
+        <div class="day-num">يوم 10</div>
+        <div style="color:var(--gold-light); font-size:13px;">🎯 <strong>تحسين الاستهداف</strong></div>
+        <div style="font-size:12px; color:#b8c8be;">راجع أوقات الإعلانات. أي وقت تأتي أكثر محادثات؟ أضف Bid Adjustment للأوقات الممتازة.</div>
+      </div>
+      <div class="day-row">
+        <div class="day-num">يوم 11</div>
+        <div style="color:var(--gold-light); font-size:13px;">🔗 <strong>تحسين الصفحة</strong></div>
+        <div style="font-size:12px; color:#b8c8be;">إذا كان CTR عالي لكن محادثات قليلة = المشكلة في الصفحة/رابط واتساب. راجع الرابط.</div>
+      </div>
+      <div class="day-row">
+        <div class="day-num">يوم 12</div>
+        <div style="color:var(--gold-light); font-size:13px;">📈 <strong>مراجعة الميزانية</strong></div>
+        <div style="font-size:12px; color:#b8c8be;">الحملة الفائزة تأخذ 70% من الميزانية. الأقل أداءً تأخذ 30%.</div>
+      </div>
+      <div class="day-row">
+        <div class="day-num">يوم 13</div>
+        <div style="color:var(--gold-light); font-size:13px;">🔑 <strong>كلمات جديدة</strong></div>
+        <div style="font-size:12px; color:#b8c8be;">من Search Terms: أي كلمة ظهرت وحققت نتائج → أضفها كـ Exact Match كلمة منفصلة.</div>
+      </div>
+      <div class="day-row">
+        <div class="day-num">يوم 14</div>
+        <div style="color:var(--gold-light); font-size:13px;">📋 <strong>تقرير أول أسبوعين</strong></div>
+        <div style="font-size:12px; color:#b8c8be;">اكتب: إجمالي الإنفاق · إجمالي المحادثات · تكلفة محادثة · الحملة الفائزة · قرار الشهر القادم.</div>
+      </div>
+    </div>
+
+    <h3 style="color:var(--gold); font-size:14px; margin: 24px 0 12px;">🛑 متى تتوقف عن الكلمة؟</h3>
+    <table class="data-table">
+      <thead><tr><th>المؤشر</th><th>الحد</th><th>الإجراء</th></tr></thead>
+      <tbody>
+        <tr><td>CTR أقل من 0.5%</td><td>بعد 100 ظهور</td><td>أوقف الكلمة</td></tr>
+        <tr><td>CTR أقل من 1%</td><td>بعد 300 ظهور</td><td>راجع الإعلان</td></tr>
+        <tr><td>نقرات كثيرة + 0 محادثات</td><td>بعد 20 نقرة</td><td>راجع رابط واتساب</td></tr>
+        <tr><td>تكلفة المحادثة > 50 ريال</td><td>—</td><td>راجع الاستهداف</td></tr>
+        <tr><td>Quality Score ≤ 3</td><td>بعد 7 أيام</td><td>حسّن الإعلان أو أوقف</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== KPIs ===== -->
+<div class="section" id="kpis">
+  <div class="section-header">
+    <div class="section-icon">📈</div>
+    <div>
+      <h2>مؤشرات الأداء KPIs</h2>
+      <div class="sec-sub">المعدلات المقبولة للسوق السعودي – الرياض</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-name">CTR</div>
+        <div class="kpi-target">3-5%</div>
+        <div class="kpi-note">أقل من 2% = راجع الإعلان<br>فوق 5% = ممتاز</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">CPC متوسط</div>
+        <div class="kpi-target">2-6 ريال</div>
+        <div class="kpi-note">هدف أقل = أفضل<br>فوق 8 ريال = راجع</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">Conversion Rate</div>
+        <div class="kpi-target">5-15%</div>
+        <div class="kpi-note">نسبة النقر إلى واتساب<br>أقل من 3% = مشكلة</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">تكلفة المحادثة</div>
+        <div class="kpi-target">15-35 ريال</div>
+        <div class="kpi-note">Ideal: أقل من 20<br>فوق 50 = راجع</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">Search Impression Share</div>
+        <div class="kpi-target">20-40%</div>
+        <div class="kpi-note">أقل = زد الميزانية<br>أو حسّن QS</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">Quality Score</div>
+        <div class="kpi-target">6-10</div>
+        <div class="kpi-note">أقل من 5 = مشكلة<br>10 = مثالي</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">إجمالي محادثات/يوم</div>
+        <div class="kpi-target">3-8</div>
+        <div class="kpi-note">بميزانية 100 ريال<br>المستهدف الأولي</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">تكلفة العميل الحاجز</div>
+        <div class="kpi-target">30-60 ريال</div>
+        <div class="kpi-note">من محادثة → حجز فعلي<br>بمعدل تحويل 50%</div>
+      </div>
+    </div>
+
+    <h3 style="color:var(--gold); font-size:14px; margin: 24px 0 12px;">💰 نموذج توقعات الميزانية</h3>
+    <div class="scenarios">
+      <div class="scenario">
+        <div class="budget">50 ريال/يوم</div>
+        <div class="metric">نقرات <span>8-15</span></div>
+        <div class="metric">متوسط CPC <span>3.5 ريال</span></div>
+        <div class="metric">محادثات واتساب <span>1-3 محادثة</span></div>
+        <div class="metric">تكلفة محادثة <span>17-50 ريال</span></div>
+        <div class="metric">عملاء متوقعون <span>0-2 يومياً</span></div>
+      </div>
+      <div class="scenario">
+        <div class="budget">100 ريال/يوم</div>
+        <div class="metric">نقرات <span>15-30</span></div>
+        <div class="metric">متوسط CPC <span>3.5 ريال</span></div>
+        <div class="metric">محادثات واتساب <span>3-6 محادثة</span></div>
+        <div class="metric">تكلفة محادثة <span>17-33 ريال</span></div>
+        <div class="metric">عملاء متوقعون <span>1-3 يومياً</span></div>
+      </div>
+      <div class="scenario">
+        <div class="budget">200 ريال/يوم</div>
+        <div class="metric">نقرات <span>30-60</span></div>
+        <div class="metric">متوسط CPC <span>3.5 ريال</span></div>
+        <div class="metric">محادثات واتساب <span>5-12 محادثة</span></div>
+        <div class="metric">تكلفة محادثة <span>17-40 ريال</span></div>
+        <div class="metric">عملاء متوقعون <span>3-6 يومياً</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== WHATSAPP MESSAGES ===== -->
+<div class="section" id="whatsapp">
+  <div class="section-header">
+    <div class="section-icon">💬</div>
+    <div>
+      <h2>رسائل واتساب التلقائية</h2>
+      <div class="sec-sub">3 نسخ جاهزة للاختبار — تفتح مع العميل عند الضغط على الإعلان</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="wa-msg">
+      مرحبا 👋<br>
+      وصلت من إعلان مساج الرياض<br>
+      أريد معرفة المواعيد المتاحة لجلسة مساج استرخاء
+    </div>
+
+    <div class="wa-msg">
+      السلام عليكم 🌿<br>
+      أنا في الرياض وأبحث عن جلسة مساج جيدة<br>
+      ممكن تخبرني عن الأسعار والخدمات المتوفرة؟
+    </div>
+
+    <div class="wa-msg">
+      هلا 👋<br>
+      شفت إعلانكم وأبي أحجز جلسة مساج<br>
+      ما هي أقرب مواعيد متاحة؟
+    </div>
+
+    <div class="alert alert-success" style="margin-top:16px;">
+      <span class="alert-icon">💡</span>
+      <div><strong>اختبر الثلاثة:</strong> أول 7 أيام — استخدم نسخة 1 للحملة الأولى، نسخة 2 للحملة الثانية. بعدين قيّم أيهم يحصل على رد أسرع.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HOOKS ===== -->
+<div class="section" id="hooks">
+  <div class="section-header">
+    <div class="section-icon">🪝</div>
+    <div>
+      <h2>أقوى 10 Hooks للإعلانات</h2>
+      <div class="sec-sub">جمل تجذب الانتباه وتوقف التمرير</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <ol class="hooks-list">
+      <li>ظهرك يؤلمك من أول ما تصحى؟ — يمكن جسمك يطالبك بجلسة مساج 🌿</li>
+      <li>تعبت من شد العضلات والرقبة؟ — Jansel Spa موجودين في الرياض</li>
+      <li>آخر مرة أخذت إجازة لجسمك؟ — جلسة استرخاء تغير يومك كله</li>
+      <li>جلوسك طول اليوم يضغط على ظهرك؟ — جربنا وشوف الفرق</li>
+      <li>جسمك ما يشيل أكثر — احجز جلستك على واتساب الآن</li>
+      <li>مرهق وما تقدر تنام؟ — مساج الاسترخاء يساعدك ترتاح أعمق</li>
+      <li>وجع الكتف والرقبة خرّب تركيزك؟ — عندنا الحل</li>
+      <li>سبا رجالي في الرياض — تجربة ما تندم عليها 💎</li>
+      <li>إذا ما أخذت وقت لنفسك — جسمك حيأخذه على حسابه</li>
+      <li>بعد أسبوع من العمل — جسمك يستحق ساعة راحة حقيقية</li>
+    </ol>
+
+    <h3 style="color:var(--gold); font-size:14px; margin: 20px 0 12px;">🚫 كلمات ممنوعة في إعلاناتك</h3>
+    <table class="data-table">
+      <thead><tr><th>ممنوع</th><th>البديل الآمن</th></tr></thead>
+      <tbody>
+        <tr><td class="red-text">يعالج / يشفي</td><td class="green-text">يساعد على الاسترخاء</td></tr>
+        <tr><td class="red-text">مضمون 100%</td><td class="green-text">تجربة مريحة</td></tr>
+        <tr><td class="red-text">نتائج فورية</td><td class="green-text">جلسة مريحة لكامل الجسم</td></tr>
+        <tr><td class="red-text">يقضي على الألم</td><td class="green-text">يخفف شعور الإجهاد</td></tr>
+        <tr><td class="red-text">شفاء نهائي</td><td class="green-text">راحة حقيقية</td></tr>
+        <tr><td class="red-text">خاص جداً</td><td class="green-text">متخصص واحترافي</td></tr>
+        <tr><td class="red-text">علاج طبي</td><td class="green-text">جلسة متخصصة</td></tr>
+        <tr><td class="red-text">يزيل الألم</td><td class="green-text">يساعد الجسم على الاسترخاء</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== WEBSITE ANALYSIS ===== -->
+<div class="section" id="website">
+  <div class="section-header">
+    <div class="section-icon">🌐</div>
+    <div>
+      <h2>تحليل الموقع — jansel-spa.com</h2>
+      <div class="sec-sub">نقاط الضعف وتحسينات ترفع التحويل</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="alert alert-warning">
+      <span class="alert-icon">⚠️</span>
+      <div>بما أن الحجز يتم عبر واتساب وليس الموقع، أهم شيء هو أن زر واتساب واضح وسريع من الصفحة الأولى. الموقع مجرد جسر بين الإعلان وواتساب.</div>
+    </div>
+
+    <h3 style="color:var(--gold); font-size:14px; margin: 16px 0 12px;">🔴 نقاط ضعف محتملة:</h3>
+    <ul style="list-style:none;">
+      <li style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:13px; display:flex; gap:10px;"><span class="red-text">✗</span> زر واتساب غير واضح أو مخفي في الأسفل</li>
+      <li style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:13px; display:flex; gap:10px;"><span class="red-text">✗</span> لا يوجد سعر واضح في الصفحة (يتردد العميل)</li>
+      <li style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:13px; display:flex; gap:10px;"><span class="red-text">✗</span> لا تقييمات أو آراء عملاء</li>
+      <li style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:13px; display:flex; gap:10px;"><span class="red-text">✗</span> بطء تحميل الموقع على الموبايل</li>
+      <li style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:13px; display:flex; gap:10px;"><span class="red-text">✗</span> لا يوجد عنوان وموقع واضح على الخريطة</li>
+    </ul>
+
+    <h3 style="color:var(--gold); font-size:14px; margin: 20px 0 12px;">✅ تحسينات ترفع التحويل:</h3>
+    <ul style="list-style:none;">
+      <li style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:13px; display:flex; gap:10px;"><span class="green-text">✓</span> أضف زر واتساب ثابت (Floating Button) أخضر في كل الصفحة</li>
+      <li style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:13px; display:flex; gap:10px;"><span class="green-text">✓</span> في Hero Section: CTA واضح "احجز جلستك على واتساب"</li>
+      <li style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:13px; display:flex; gap:10px;"><span class="green-text">✓</span> أضف قسم "آراء العملاء" ولو 3 تقييمات</li>
+      <li style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:13px; display:flex; gap:10px;"><span class="green-text">✓</span> اعرض الأسعار بشكل واضح مع قائمة الخدمات</li>
+      <li style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:13px; display:flex; gap:10px;"><span class="green-text">✓</span> أضف Google Map مع موقعك بالضبط</li>
+      <li style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:13px; display:flex; gap:10px;"><span class="green-text">✓</span> السرعة: ضغط الصور، تفعيل Lazy Loading</li>
+    </ul>
+
+    <div class="alert alert-info" style="margin-top:16px;">
+      <span class="alert-icon">💡</span>
+      <div><strong>البديل الأذكى:</strong> بدلاً من توجيه الإعلان للموقع، وجّهه مباشرة لرابط واتساب. هذا يُقصّر رحلة العميل ويرفع التحويل فوراً.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SEARCH TERMS GUIDE ===== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">🔍</div>
+    <div>
+      <h2>دليل تقرير "عبارات البحث"</h2>
+      <div class="sec-sub">متى تتصرف وكيف؟</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="search-guide">
+      <div class="sg-card">
+        <h5>🔄 حوّل إلى Exact Match</h5>
+        <p>عندما تجد كلمة في Search Terms حققت 3+ نقرات ومحادثة واتساب → أضفها ككلمة [Exact Match] منفصلة وزد عليها الـ Bid</p>
+      </div>
+      <div class="sg-card">
+        <h5>🚫 أضف كـ Negative</h5>
+        <p>عندما تجد كلمة في Search Terms عليها نقرات لكن لا علاقة لها بالمساج (مثال: صيدلية، وظيفة، نساء) → أضفها فوراً كـ Negative</p>
+      </div>
+      <div class="sg-card">
+        <h5>⛔ أوقف الكلمة</h5>
+        <p>إذا كانت كلمة تجلب نقرات كثيرة (10+) لكن 0 محادثات → أوقفها. على الأرجح غير ذات صلة بنشاطك</p>
+      </div>
+    </div>
+
+    <h4 style="color:var(--gold-light); font-size:13px; margin: 20px 0 10px;">أمثلة حقيقية:</h4>
+    <table class="data-table">
+      <thead><tr><th>ظهرت في Search Terms</th><th>النقرات</th><th>المحادثات</th><th>الإجراء</th></tr></thead>
+      <tbody>
+        <tr><td>مساج ظهر الرياض</td><td>5</td><td>2</td><td class="green-text">أضف [مساج ظهر الرياض] Exact</td></tr>
+        <tr><td>أسباب ألم الظهر عند النساء</td><td>8</td><td>0</td><td class="red-text">أضف "نساء" Negative</td></tr>
+        <tr><td>دواء ألم الظهر</td><td>6</td><td>0</td><td class="red-text">أضف "دواء" Negative</td></tr>
+        <tr><td>جلسة مساج هادئة</td><td>4</td><td>1</td><td class="green-text">أضف "مساج هادئة" Phrase</td></tr>
+        <tr><td>علاج ألم الظهر بالعلاج الطبيعي</td><td>10</td><td>0</td><td class="red-text">Negative: "علاج طبيعي"</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== MULTI-CHANNEL ===== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">📡</div>
+    <div>
+      <h2>ربط Google Ads مع قنوات أخرى</h2>
+      <div class="sec-sub">بأبسط طريقة ممكنة</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="summary-grid">
+      <div class="sum-card" style="text-align:right; padding:16px;">
+        <div style="font-size:18px; margin-bottom:8px;">📸 سناب شات</div>
+        <div style="font-size:12px; color:#b8c8be;">إعلانات Story للاسترخاء والتجربة البصرية. CPC أرخص. استخدمه للـ TOFU.</div>
+      </div>
+      <div class="sum-card" style="text-align:right; padding:16px;">
+        <div style="font-size:18px; margin-bottom:8px;">🎵 تيك توك</div>
+        <div style="font-size:12px; color:#b8c8be;">فيديو 15-30 ثانية عن تجربة الجلسة. ممتاز للوعي والإبراند للشريحة الشابة.</div>
+      </div>
+      <div class="sum-card" style="text-align:right; padding:16px;">
+        <div style="font-size:18px; margin-bottom:8px;">🔄 إعادة الاستهداف</div>
+        <div style="font-size:12px; color:#b8c8be;">زوار موقعك → Pixel → إعلانات سناب وتيك توك تذكّرهم بالحجز. بأقل ميزانية.</div>
+      </div>
+    </div>
+
+    <div class="alert alert-info">
+      <span class="alert-icon">🎯</span>
+      <div><strong>الخطة البسيطة:</strong> أسبوع 1-2: Google فقط. أسبوع 3: إذا Google مربح، أضف سناب بـ 30-50 ريال/يوم للـ Retargeting فقط.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PRE-LAUNCH CHECKLIST ===== -->
+<div class="section" id="checklist">
+  <div class="section-header">
+    <div class="section-icon">✅</div>
+    <div>
+      <h2>قائمة المراجعة قبل الإطلاق</h2>
+      <div class="sec-sub">اضغط على كل بند بعد الانتهاء منه</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <ul class="checklist" id="main-checklist">
+      <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">✅ تم فتح حساب Google Ads وتفعيله وإضافة بيانات الدفع</div></li>
+      <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">✅ تم ربط Google My Business بالحساب</div></li>
+      <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">✅ تم إنشاء الحملة الأولى (حجز مباشر) باسم صحيح</div></li>
+      <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">✅ تم ضبط الموقع الجغرافي: الرياض فقط، 30 كم</div></li>
+      <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">✅ تم إيقاف شبكة الإعلانات (Display Network)</div></li>
+      <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">✅ تم إدخال كلمات الحملة الأولى (Exact + Phrase)</div></li>
+      <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">✅ تم إنشاء الإعلانات RSA بـ 15 عنوان و 4 أوصاف</div></li>
+      <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">✅ تم اختبار رابط واتساب: https://wa.me/966580409400</div></li>
+      <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">✅ تم إضافة رقم الهاتف كـ Call Asset</div></li>
+      <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">✅ تم إضافة Sitelinks (4 روابط)</div></li>
+      <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">✅ تم إضافة الكلمات السلبية Negative Keywords</div></li>
+      <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">✅ تم إنشاء الحملة الثانية (ألم وحل)</div></li>
+      <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">✅ تم فتح Google Sheets لتتبع اليومي</div></li>
+      <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">✅ تم مراجعة الصياغة: لا كلمات محظورة</div></li>
+      <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">✅ تم تعيين التذكير اليومي لمراجعة الحملة</div></li>
+    </ul>
+    <div id="progress-bar" style="margin-top:16px; background:rgba(255,255,255,0.08); border-radius:20px; height:8px; overflow:hidden;">
+      <div id="progress-fill" style="height:100%; width:0%; background:linear-gradient(90deg, var(--green-light), var(--gold)); border-radius:20px; transition:width 0.3s;"></div>
+    </div>
+    <div id="progress-text" style="font-size:12px; color:var(--gray); text-align:center; margin-top:8px;">0 / 15 مكتمل</div>
+  </div>
+</div>
+
+<!-- ===== REJECTION HANDLING ===== -->
+<div class="section" id="rejection">
+  <div class="section-header">
+    <div class="section-icon">🔧</div>
+    <div>
+      <h2>ماذا أفعل عند رفض الإعلان؟</h2>
+      <div class="sec-sub">أسباب الرفض الشائعة والحلول السريعة</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <table class="data-table">
+      <thead><tr><th>سبب الرفض</th><th>السبب الفعلي</th><th>الحل</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>محتوى مضلل</td>
+          <td>وعود قوية أو غير دقيقة</td>
+          <td>احذف: "مضمون، نهائي، فوري، 100%". استبدلها بـ "يساعد، تجربة، جلسة"</td>
+        </tr>
+        <tr>
+          <td>محتوى للبالغين</td>
+          <td>كلمة "مساج" قد تُصنّف خاطئاً</td>
+          <td>أضف في الإعلان: "رجالي، احترافي، سبا". تجنب أي إيحاء غامض</td>
+        </tr>
+        <tr>
+          <td>ادعاءات صحية</td>
+          <td>كلمات مثل "يعالج، يشفي"</td>
+          <td>استبدل بـ "يساعد على الاسترخاء، جلسة مريحة، تخفيف شعور التعب"</td>
+        </tr>
+        <tr>
+          <td>رابط مكسور</td>
+          <td>URL لا يعمل</td>
+          <td>اختبر رابط واتساب يدوياً. استخدم wa.me وليس api.whatsapp.com</td>
+        </tr>
+        <tr>
+          <td>تقييد الحساب</td>
+          <td>حساب جديد بدون تاريخ</td>
+          <td>أكمل التحقق من الهوية. ابدأ بميزانية صغيرة وزدها تدريجياً</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="color:var(--gold); font-size:14px; margin: 20px 0 12px;">🔄 خطوات الاستئناف:</h3>
+    <ol class="step-list">
+      <li class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>اقرأ سبب الرفض</h4>
+          <p>في Google Ads: الإعلانات → انقر على الإعلان المرفوض → اقرأ "السبب"</p>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>عدّل النص</h4>
+          <p>عدّل الجملة المشكلة بالأساليب الآمنة المذكورة. احفظ التغيير.</p>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>إعادة الإرسال للمراجعة</h4>
+          <p>في معظم الحالات يُعاد الإعلان للمراجعة تلقائياً. إذا لم يحدث: سياسات → طلب مراجعة</p>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>تواصل مع الدعم</h4>
+          <p>إذا استمر الرفض بعد التعديل: support.google.com/google-ads → دردشة مباشرة</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</div>
+
+<!-- ===== SHORT SUMMARY ===== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">📌</div>
+    <div>
+      <h2>الملخص المختصر — ابدأ من هنا</h2>
+      <div class="sec-sub">أهم 10 قرارات قبل الإطلاق</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <ol style="padding: 0 20px; font-size: 14px; line-height: 2.2;">
+      <li><span class="highlight">الفرصة الأولى:</span> كلمة "آلم اسفل الظهر" = 50,000 بحث شهري بمنافسة منخفضة جداً — ابدأ بها فوراً</li>
+      <li><span class="highlight">أولوية الحملات:</span> 70% للحملة الأولى (حجز مباشر) + 30% للحملة الثانية (ألم وحل)</li>
+      <li><span class="highlight">الميزانية المثلى للبداية:</span> 100 ريال/يوم (50 لكل حملة) لأسبوعين</li>
+      <li><span class="highlight">أهم قرار:</span> وجّه الإعلان مباشرة لـ واتساب، لا للموقع</li>
+      <li><span class="highlight">الموقع الجغرافي:</span> الرياض فقط، 30 كم — لا تفتح خارجها</li>
+      <li><span class="highlight">أوقف شبكة الإعلانات:</span> شبكة البحث فقط في البداية</li>
+      <li><span class="highlight">افحص تقرير Search Terms:</span> كل 3 أيام وأضف Negatives</li>
+      <li><span class="highlight">مؤشر النجاح:</span> تكلفة محادثة واتساب أقل من 30 ريال</li>
+      <li><span class="highlight">مؤشر الفشل:</span> 50+ نقرة و 0 محادثات = مشكلة في الرابط أو الإعلان</li>
+      <li><span class="highlight">الخطوة الأولى الآن:</span> تأكد أن رابط واتساب يعمل قبل أي شيء آخر</li>
+    </ol>
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-logo">JANSEL RELAX SPA</div>
+  <div class="footer-sub">Google Ads Launch Playbook • الرياض 2026 • محمد العربي</div>
+  <div style="margin-top:12px; font-size:11px; color:rgba(255,255,255,0.25);">
+    📞 +966580409400 · 🌐 jansel-spa.com
+  </div>
+</div>
+
+<script>
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function toggleCheck(item) {
+    item.classList.toggle('done');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const total = document.querySelectorAll('#main-checklist .check-item').length;
+    const done = document.querySelectorAll('#main-checklist .check-item.done').length;
+    const pct = (done / total) * 100;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-text').textContent = done + ' / ' + total + ' مكتمل';
+  }
+
+  function copyText(btn, elementId) {
+    const text = document.getElementById(elementId).textContent.trim();
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✓ تم';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'نسخ'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+
+  // Smooth scroll for nav
+  document.querySelectorAll('.nav-bar a').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
